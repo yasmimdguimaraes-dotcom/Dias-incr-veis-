@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DIAS ESPECIAIS — Floricultura & Histórias</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="game-shell">
+    <!-- Canvas Principal 2D Pixel Art -->
+    <canvas id="game-canvas" aria-label="Mundo 2D do jogo Dias Especiais"></canvas>
+
+    <!-- HUD em Jogo -->
+    <div id="hud" class="hidden">
+      <div class="hud-top-left panel-cozy">
+        <div class="hud-row-main">
+          <span id="hud-day">Segunda-feira • Dia 1/7 (Primavera)</span>
+          <span id="hud-zone" class="pill-status">🌙 Loja Fechada</span>
+        </div>
+        <div class="hud-row-sub">
+          <span id="hud-time">08:00 (Manhã)</span>
+          <span class="hud-money" id="hud-money">R$ 95</span>
+          <span class="hud-rep" id="hud-rep">★ 0 Rep</span>
+        </div>
+      </div>
+
+      <div class="hud-top-right panel-cozy">
+        <div class="hud-obj-header">
+          <strong>📋 Objetivos</strong>
+          <div class="hud-shortcuts">
+            <button type="button" class="btn-hud" id="hud-btn-almanac" title="Almanaque das Flores [C]">📖 Flores</button>
+            <button type="button" class="btn-hud" id="hud-btn-map" title="Mapa e Moradores [M]">🗺️ Cidade</button>
+            <button type="button" class="btn-hud" id="hud-btn-menu" title="Menu [ESC]">⚙️ Menu</button>
+          </div>
+        </div>
+        <ul id="hud-objectives"></ul>
+      </div>
+
+      <div class="hud-controls-bar">
+        <span><kbd>WASD</kbd> / <kbd>Setas</kbd> Mover</span>
+        <span><kbd>E</kbd> Interagir</span>
+        <span><kbd>Espaço</kbd> Confirmar</span>
+        <span><kbd>C</kbd> Catálogo</span>
+        <span><kbd>M</kbd> Cidade</span>
+        <span><kbd>ESC</kbd> Menu</span>
+      </div>
+    </div>
+
+    <!-- Tela Inicial -->
+    <div id="title-screen">
+      <div class="title-petals" aria-hidden="true">
+        <span>🌸</span><span>🌼</span><span>🌷</span><span>🍃</span><span>🌺</span>
+      </div>
+      <div class="title-card">
+        <div class="title-badge">Simulação Cozy • Floricultura & Narrativa</div>
+        <h1 class="title-logo">DIAS ESPECIAIS</h1>
+        <p class="title-tagline">Pequenos gestos e flores certas transformam dias comuns em memórias inesquecíveis.</p>
+
+        <div class="title-menu">
+          <button type="button" class="btn-title btn-primary" id="btn-new-game">🌱 Novo Jogo</button>
+          <button type="button" class="btn-title btn-secondary" id="btn-continue-game" disabled>
+            <span>📖 Continuar</span>
+            <small id="continue-save-info">Nenhum jogo salvo encontrado</small>
+          </button>
+          <button type="button" class="btn-title btn-secondary" id="btn-settings">⚙️ Configurações</button>
+          <button type="button" class="btn-title btn-secondary" id="btn-credits">🌼 Créditos</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Caixa de Diálogo -->
+    <div id="dialogue-box" class="hidden"></div>
+
+    <!-- Ateliê de Buquês -->
+    <div id="studio-overlay" class="modal-backdrop hidden"></div>
+
+    <!-- Modais Gerais -->
+    <div id="modal-overlay" class="modal-backdrop hidden"></div>
+
+    <!-- Notificações Toast -->
+    <div id="toast-container"></div>
+  </div>
+
+  <!-- Scripts ordenados (funciona tanto em file:// quanto em servidor HTTP) -->
+  <script defer src="src/data.js"></script>
+  <script defer src="src/narrative.js"></script>
+  <script defer src="src/bouquetLogic.js"></script>
+  <script defer src="src/gameState.js"></script>
+  <script defer src="src/audio.js"></script>
+  <script defer src="src/pixelArt.js"></script>
+  <script defer src="src/maps.js"></script>
+  <script defer src="src/renderer.js"></script>
+  <script defer src="src/bouquetStudio.js"></script>
+  <script defer src="src/ui.js"></script>
+  <script defer src="src/main.js"></script>
+</body>
+</html>
